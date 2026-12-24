@@ -1,5 +1,5 @@
 id = "chatnotify"
-version = "3.104.2-horizon.1"
+version = "3.104.2-26.3-horizon.1"
 name = "ChatNotify"
 authors = ["TerminalMC (original)", "ItsTheLemon (Horizon port)"]
 license = "Apache-2.0"
@@ -12,8 +12,8 @@ credits = "Original mod: ChatNotify by TerminalMC, https://modrinth.com/mod/chat
 homepage = "https://github.com/ItsTheLemon/horizon-chat-notify"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # The matching and restyling: in the game, which the chat hook reaches through `effects`.
