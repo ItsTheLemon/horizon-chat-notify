@@ -1,0 +1,97 @@
+id = "chatnotify"
+version = "3.104.2-horizon.1"
+name = "ChatNotify"
+authors = ["TerminalMC (original)", "ItsTheLemon (Horizon port)"]
+license = "Apache-2.0"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+ported_from = { id = "chatnotify", version = "3.104.2", license = "Apache-2.0", url = "https://github.com/TerminalMC/ChatNotify" }
+description = "Plays a sound and highlights the message when your name or a word you pick comes up in chat. Unofficial Horizon port of ChatNotify by TerminalMC, https://github.com/TerminalMC/ChatNotify."
+credits = "Original mod: ChatNotify by TerminalMC, https://modrinth.com/mod/chatnotify"
+homepage = "https://github.com/ItsTheLemon/horizon-chat-notify"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The matching and restyling: in the game, which the chat hook reaches through `effects`.
+[[native.module]]
+id = "chatnotify_hud"
+file = "crates/horizon-client/src/game/interface/chat.rs"
+name = "chatnotify_core"
+source = "src/core.rs"
+
+[[native.module]]
+id = "chatnotify_game"
+file = "crates/horizon-client/src/game/interface/chat.rs"
+name = "chatnotify_game"
+source = "src/game.rs"
+
+[[native.mixin]]
+id = "add_message"
+target = "horizon_client_render::chat::Chat::push_message"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/add_message.rs"
+bindings = [
+    { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+    { name = "message", ty = "&mut Message", value = "&mut message" },
+]
+
+[[native.mixin]]
+id = "tick"
+target = "horizon_client::game::native_hooks::client_tick_pre::Game<'_>::native_client_tick_pre"
+kind = "HEAD"
+helper = "src/mixins/tick.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "sent_chat"
+target = "horizon_client::game::remote::Game<'_>::send_signed_chat_input"
+kind = "HEAD"
+helper = "src/mixins/sent_chat.rs"
+bindings = [{ name = "message", ty = "&str", value = "message" }]
+
+[[native.mixin]]
+id = "sent_command"
+target = "horizon_client::game::remote_chat::Game<'_>::send_command"
+kind = "HEAD"
+helper = "src/mixins/sent_command.rs"
+bindings = [{ name = "command", ty = "&str", value = "command" }]
+
+[[native.mixin]]
+id = "packet_text"
+target = "horizon_client::game::remote::Game<'_>::apply_packet"
+kind = "WRAP_OPERATION"
+selector = "self.apply_packet_body"
+ordinal = 0
+require = 1
+helper = "src/mixins/packet_text.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "$receiver" },
+    { name = "packet", ty = "::horizon_protocol::packets::play::Clientbound", value = "$arg0" },
+    { name = "operation", ty = "impl FnOnce(&mut Game<'_>, ::horizon_protocol::packets::play::Clientbound) -> Result<()>", value = "$operation" },
+]
+
+# Mod Menu's config screen: the Config button of the mod's page in Options > Mods opens it ...
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to that page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
