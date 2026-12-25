@@ -14,6 +14,7 @@ A port of the Fabric mod [ChatNotify](https://modrinth.com/mod/chatnotify) by **
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [3.104.2-horizon.2](https://github.com/ItsTheLemon/horizon-chat-notify/releases/tag/v3.104.2-horizon.2) | [chatnotify-3.104.2-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-chat-notify/releases/download/v3.104.2-horizon.2/chatnotify-3.104.2-horizon.2.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [3.104.2-horizon.1](https://github.com/ItsTheLemon/horizon-chat-notify/releases/tag/v3.104.2-horizon.1) | [chatnotify-3.104.2-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-chat-notify/releases/download/v3.104.2-horizon.1/chatnotify-3.104.2-horizon.1.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [3.104.2-26.3-horizon.1](https://github.com/ItsTheLemon/horizon-chat-notify/releases/tag/v3.104.2-26.3-horizon.1) | [chatnotify-3.104.2-26.3-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-chat-notify/releases/download/v3.104.2-26.3-horizon.1/chatnotify-3.104.2-26.3-horizon.1.hmod) |
 
