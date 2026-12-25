@@ -8,7 +8,7 @@ A port of the Fabric mod [ChatNotify](https://modrinth.com/mod/chatnotify) by **
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![Your name lights up in chat](screenshots/mention.jpg)
+![Your name lights up in chat and plays a sound](screenshots/mention.gif)
 
 ## Download
 
@@ -54,6 +54,9 @@ ChatNotify watches chat for you. When your name comes up, it turns yellow in the
 ## Screenshots
 
 Taken in game with this port, on Minecraft 26.4.1.
+
+![A message with your name in it](screenshots/name.jpg)
+*A message with your name in it*
 
 ![The notifications list](screenshots/options.jpg)
 *The notifications list*
